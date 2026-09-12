@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Colossal.Logging;
 using Game;
 using Game.Common;
+using Game.Net;
 using Game.UI.InGame;
 using HarmonyLib;
 using SubBuildingDemolitionFix.Common;
@@ -14,10 +15,30 @@ namespace SubBuildingDemolitionFix.Patches
     /// Harmony patches for Info Panel deletion buttons.
     /// Immediately cascades deletion to all installed upgrades and sub-objects
     /// on the very same frame that the player clicks Delete.
+    /// Also re-enables the Delete action button in the Info Panel for all objects (except aggregates).
     /// </summary>
     [HarmonyPatch]
     public static class InfoPanelDeletePatch
     {
+        [HarmonyPatch(typeof(ActionsSection), "OnProcess")]
+        [HarmonyPostfix]
+        public static void ActionsSection_OnProcess_Postfix(ActionsSection __instance)
+        {
+            try
+            {
+                Traverse traverse = Traverse.Create(__instance);
+                Entity selectedEntity = traverse.Property("selectedEntity").GetValue<Entity>();
+                if (selectedEntity != Entity.Null && __instance.EntityManager.Exists(selectedEntity))
+                {
+                    traverse.Property("deletable").SetValue(!__instance.EntityManager.HasComponent<Aggregate>(selectedEntity));
+                }
+            }
+            catch (Exception ex)
+            {
+                Mod.log.Error(ex, "Error during ActionsSection.OnProcess re-enabling delete");
+            }
+        }
+
         [HarmonyPatch(typeof(ActionsSection), "OnDelete")]
         [HarmonyPostfix]
         public static void ActionsSection_OnDelete_Postfix(ActionsSection __instance)
