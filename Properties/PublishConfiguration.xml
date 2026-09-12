@@ -1,0 +1,29 @@
+<Publish>
+	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
+	<!--ModId Value="" /-->
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Sub Building Demolition Fix" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="Fixes orphaned upgrades, surfaces, props, and underground tracks when deleting buildings or upgrades from the Selected Info Panel." />
+	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
+	<LongDescription>
+# Sub Building Demolition Fix
+
+In vanilla Cities: Skylines II, deleting a building or upgrade using the Selected Info Panel only flags that specific entity for deletion. As a result, attached upgrades, sub-buildings, surfaces, underground tracks, and props are often left stranded in your city without being removed.
+
+This mod ensures that whenever you delete a building or upgrade—whether through the info panel, disasters, or any other method—all installed upgrades, sub-buildings, props, surfaces, and connected sub-nets are cleanly and recursively removed from the game world.
+
+## Features
+- **Recursive Demolition**: Completely deletes installed upgrades and any nested sub-upgrades when a parent building is deleted.
+- **Sub-Object Cleanup**: Cleans up attached sub-buildings, decorative props, and lights.
+- **Surface & Track Cleanup**: Safely cleans up orphaned surfaces and underground tracks/roads through the game's sub-element pipeline without breaking network graph topology.
+- **Universal Safety**: Works both immediately when clicking "Delete" in the Selected Info Panel and as a background ECS system for deletions originating from other sources.
+	</LongDescription>
+	<Thumbnail Value="Properties/Thumbnail.png" />
+	<!--Tag, can be set multiple times-->
+	<Tag Value="Code Mod" />
+	<!--Version of the mod-->
+	<ModVersion Value="1.0.0" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.*" />
+</Publish>
